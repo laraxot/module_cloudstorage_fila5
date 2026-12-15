@@ -4,10 +4,22 @@ declare(strict_types=1);
 
 namespace Modules\CloudStorage\Models;
 
+use Modules\Quaeris\Models\Profile;
+
 /**
  * CloudStorageProvider Model.
  *
  * Represents a cloud storage provider configuration.
+ *
+ * @property-read Profile|null $creator
+ * @property-read Profile|null $deleter
+ * @property-read Profile|null $updater
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageProvider newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageProvider newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageProvider query()
+ *
+ * @mixin \Eloquent
  */
 class CloudStorageProvider extends BaseModel
 {

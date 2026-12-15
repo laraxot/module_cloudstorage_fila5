@@ -4,10 +4,22 @@ declare(strict_types=1);
 
 namespace Modules\CloudStorage\Models;
 
+use Modules\Quaeris\Models\Profile;
+
 /**
  * CloudStorageUpload Model.
  *
  * Represents file upload sessions and chunked upload tracking.
+ *
+ * @property-read Profile|null $creator
+ * @property-read Profile|null $deleter
+ * @property-read Profile|null $updater
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageUpload newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageUpload newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CloudStorageUpload query()
+ *
+ * @mixin \Eloquent
  */
 class CloudStorageUpload extends BaseModel
 {

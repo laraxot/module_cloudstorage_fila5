@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\CloudStorage\Database\Factories\CloudStorageFileFactory;
+use Modules\Quaeris\Models\Profile;
+use Modules\Quaeris\Models\User;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 
@@ -30,8 +32,8 @@ use Modules\Xot\Datas\XotData;
  * @property bool $is_encrypted
  * @property string|null $encryption_key
  * @property string $checksum
- * @property array<string, mixed> $metadata
- * @property array<string, mixed> $settings
+ * @property array<string, string|int|float|bool|null|array<string, mixed>> $metadata
+ * @property array<string, string|int|float|bool|null|array<string, mixed>> $settings
  * @property int $user_id
  * @property int|null $folder_id
  * @property Carbon|null $uploaded_at
@@ -48,6 +50,21 @@ use Modules\Xot\Datas\XotData;
  * @method static Builder|CloudStorageFile newQuery()
  * @method static Builder|CloudStorageFile query()
  *
+ * @property-read Profile|null $creator
+ * @property-read Profile|null $deleter
+ * @property-read string $extension
+ * @property-read string $human_readable_size
+ * @property-read bool $is_document
+ * @property-read bool $is_image
+ * @property-read bool $is_video
+ * @property-read Profile|null $updater
+ * @property-read User|null $user
+ *
+ * @method static Builder<static>|CloudStorageFile completed()
+ * @method static Builder<static>|CloudStorageFile provider(string $provider)
+ * @method static Builder<static>|CloudStorageFile public()
+ * @method static Builder<static>|CloudStorageFile status(string $status)
+ *
  * @mixin \Eloquent
  */
 class CloudStorageFile extends BaseModel
@@ -62,24 +79,17 @@ class CloudStorageFile extends BaseModel
         'encryption_key',
     ];
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @return BelongsTo<Model&UserContract, $this>
      */
     public function user(): BelongsTo
     {
         $userClass = XotData::make()->getUserClass();
+
         return $this->belongsTo($userClass);
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
@@ -88,11 +98,7 @@ class CloudStorageFile extends BaseModel
         return $query->where('status', $status);
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
@@ -101,11 +107,7 @@ class CloudStorageFile extends BaseModel
         return $query->where('provider', $provider);
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
@@ -114,11 +116,7 @@ class CloudStorageFile extends BaseModel
         return $query->where('is_public', true);
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
@@ -134,6 +132,7 @@ class CloudStorageFile extends BaseModel
         for ($i = 0; $bytes > 1024 && $i < count($units) - 1; $i++) {
             $bytes /= 1024;
         }
+
         return round($bytes, 2).' '.$units[$i];
     }
 
