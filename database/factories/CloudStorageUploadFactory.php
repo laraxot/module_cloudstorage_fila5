@@ -64,7 +64,7 @@ class CloudStorageUploadFactory extends Factory
             'compression_ratio' => $this->faker->optional(),
             'original_size' => $this->faker->optional(),
             'compressed_size' => $this->faker->optional(),
-            'ip_address' => $this->faker->ipv4(),
+            'ip_address' => $this->faker->localIpv4(),
             'user_agent' => $this->faker->userAgent(),
             'session_id' => $this->faker->uuid(),
             'request_id' => $this->faker->uuid(),
@@ -487,7 +487,7 @@ class CloudStorageUploadFactory extends Factory
     public function withWebhook(): static
     {
         return $this->state(fn (array $attributes): array => [
-            'webhook_url' => $this->faker->url(),
+            'webhook_url' => 'https://'.$this->faker->unique()->slug().'.example.test/webhook', // #172
             'callback_data' => $this->faker->text(),
         ]);
     }
@@ -581,7 +581,7 @@ class CloudStorageUploadFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'metadata' => array_merge(is_array($attributes['metadata'] ?? null) ? $attributes['metadata'] : [], [
                 'upload_source' => 'api',
-                'referrer' => $this->faker->url(),
+                'referrer' => 'https://'.$this->faker->unique()->slug().'.example.test/', // #172
             ]),
         ]);
     }
