@@ -35,7 +35,7 @@ class CloudStorageShareFactory extends Factory
             'folder_id' => $this->faker->optional(),
             'share_type' => $this->faker->randomElement(['public', 'private', 'restricted', 'temporary', 'password_protected']),
             'share_token' => $this->faker->uuid(),
-            'share_url' => $this->faker->url(),
+            'share_url' => 'https://'.$this->faker->unique()->slug().'.example.test/share', // #172
             'password' => $this->faker->optional(),
             'password_hash' => $this->faker->optional(),
             'expires_at' => $this->faker->optional(),
@@ -59,7 +59,7 @@ class CloudStorageShareFactory extends Factory
             'last_accessed_at' => $this->faker->optional(),
             'last_downloaded_at' => $this->faker->optional(),
             'last_viewed_at' => $this->faker->optional(),
-            'ip_address' => $this->faker->ipv4(),
+            'ip_address' => $this->faker->localIpv4(),
             'user_agent' => $this->faker->userAgent(),
             'session_id' => $this->faker->uuid(),
             'request_id' => $this->faker->uuid(),
@@ -149,7 +149,7 @@ class CloudStorageShareFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'share_type' => 'restricted',
             'is_password_protected' => true,
-            'password' => $this->faker->password(),
+            'password' => 'password-di-test',
             'password_hash' => $this->faker->sha1(),
             'allow_download' => false,
             'allow_preview' => true,
@@ -177,7 +177,7 @@ class CloudStorageShareFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'share_type' => 'password_protected',
             'is_password_protected' => true,
-            'password' => $this->faker->password(),
+            'password' => 'password-di-test',
             'password_hash' => $this->faker->sha1(),
         ]);
     }
@@ -428,7 +428,7 @@ class CloudStorageShareFactory extends Factory
                 SafeArrayCastAction::cast($attributes['settings'] ?? null, []),
                 [
                     'watermark_enabled' => true,
-                    'watermark_text' => $this->faker->company(),
+                    'watermark_text' => 'Filigrana Test',
                     'watermark_position' => $this->faker->randomElement(['top-left', 'top-right', 'bottom-left', 'bottom-right', 'center']),
                     'watermark_opacity' => $this->faker->randomFloat(2, 0.1, 1.0),
                 ]

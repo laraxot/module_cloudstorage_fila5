@@ -4,7 +4,7 @@ status: done
 date: 2026-12-02
 module: CloudStorage
 related:
-  - ../../../tests/Autoload/GoogleApiServicesClassmapTest.php
+  - ../../tests/Autoload/GoogleApiServicesClassmapTest.php
 qmd: "composer classmap google apiclient-services memoria boot autoload exclude-from-classmap issue 45"
 ---
 
