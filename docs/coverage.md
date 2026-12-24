@@ -39,7 +39,7 @@ rm -rf /tmp/phpstan && mkdir -p /tmp/phpstan
 php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules --memory-limit=2G
 ```
 
-Gate SSoT: [phpstan-status.md](../../Xot/docs/phpstan-status.md) ·
+Gate SSoT: [phpstan-status.md](../../Xot/docs/wiki/reference/raccolta-verifiche.md#phpstan-status-7721c7404a) ·
 [phpstan-journey.md](../../../../bashscripts/ai/wiki/second-brain/phpstan-journey.md).
 
 ## 2026-09-04 — `mixed` type reduction audit (BMAD: refactor/quality)

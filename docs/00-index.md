@@ -25,7 +25,7 @@
 
 - [coverage.md](./coverage.md) - Report di copertura; incidente require-dev Symplify (2026-09-24).
 - [git-conflict-resolution.md](./git-conflict-resolution.md) - Risoluzione conflitti.
-- [Xot phpstan-status](../../Xot/docs/phpstan-status.md) - gate zero-repo (SSoT).
+- [Xot phpstan-status](../../Xot/docs/wiki/reference/raccolta-verifiche.md#phpstan-status-7721c7404a) - gate zero-repo (SSoT).
 
 ## 📦 Pacchetti Composer
 
